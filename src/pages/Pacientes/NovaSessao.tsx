@@ -94,12 +94,12 @@ export default function NovaSessao() {
                 )}
 
                 <div className="flex justify-end gap-3 border-t border-gray-100 pt-5" >
-                    <Link to={id ? `/pacientes/${id}` : "/pacientes"} className="rounded-lg border border-gray-300 px-4 py-2.5 text-smfont-medium text-gray-700 hover:bg-gray-50" >
+                    <Link to={id ? `/pacientes/${id}` : "/pacientes"} className="rounded-lg border border-gray-300 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50" >
                         Cancelar
                     </Link>
                     <button type="submit" disabled={salvando} className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60" >
                         <FiSave />
-                        {salvando ? "Salvando..." : "Salver sessão"}
+                        {salvando ? "Salvando..." : "Salvar sessão"}
                     </button>
                 </div>
             </form>
