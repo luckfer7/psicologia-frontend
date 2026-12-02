@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
-import z from "zod";
+import z  from "zod";
 import { criarPaciente } from "../../services/pacientes.service";
 import { FiArrowLeft, FiSave } from "react-icons/fi";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -44,8 +44,15 @@ export default function NovoPaciente() {
     async function onSubmit(data: PacienteFormData) {
         setErro("");
 
+        const payload = {
+            nome: data.nome,
+            telefone: data.telefone?.trim() ? data.telefone.trim() : null,
+            email: data.email?.trim() ? data.email.trim() : null,
+            data_nascimento: data.data_nascimento?.trim() ? data.data_nascimento.trim() : null,
+            observacoes: data.observacoes?.trim() ? data.observacoes.trim() : null,
+        }
         try {
-            await criarPaciente(data);
+            await criarPaciente(payload);
             navigate("/pacientes");
         } catch (error) {
             console.error("Erro ao cadastrar paciente:", error );

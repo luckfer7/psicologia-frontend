@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import type { Paciente, Sessao } from "../../types/paciente";
+import type { Paciente } from "../../types/paciente";
 import { listarPacientes } from "../../services/pacientes.service";
 import { FiCalendar, FiClock, FiUsers } from "react-icons/fi";
+import type { Sessao } from "../../types/sessao";
 
 export default function Dashboard() {
 
